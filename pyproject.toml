@@ -1,0 +1,28 @@
+[project]
+name = "transcriptor"
+version = "1.0.0"
+description = "Servicio local y dockerizado de transcripción de audio/video a subtítulos .sub con faster-whisper"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "faster-whisper>=1.2,<2",
+    "av>=14",
+    "numpy>=2",
+]
+
+[project.scripts]
+transcribir = "transcriptor.cli:main"
+validar = "transcriptor.validar:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/transcriptor"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,30 @@
+services:
+  transcriptor:
+    build:
+      context: .
+      args:
+        # Modelo que se descarga dentro de la imagen al construirla
+        MODELO_PRECARGADO: small
+    image: transcriptor-whisper:1.0
+    container_name: transcriptor
+    init: true
+    restart: unless-stopped
+    volumes:
+      # Carpeta del host con los videos/audios: el .sub queda junto al original
+      - ./media:/media
+      # Caché de modelos: los modelos descargados sobreviven a reconstrucciones
+      - modelos:/modelos
+    environment:
+      WHISPER_MODEL: auto               # auto = small en CPU, large-v3-turbo en GPU
+      WHISPER_LANGUAGE: auto              # "auto" para detectar el idioma
+      WHISPER_DEVICE: auto              # auto, cpu o cuda
+      WHISPER_COMPUTE_TYPE: auto        # auto = int8 en CPU, float16 en GPU
+      WHISPER_BEAM_SIZE: "5"
+      WHISPER_CPU_THREADS: "0"          # 0 = automático
+      WHISPER_VAD: "true"               # filtra silencios antes de transcribir
+      TRANSCRIBIR_SEGUNDOS_BLOQUE: "600"  # audio en memoria a la vez (10 min)
+    # Tope de memoria del contenedor: con el diseño por bloques basta y sobra
+    mem_limit: 4g
+
+volumes:
+  modelos:

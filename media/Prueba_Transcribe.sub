@@ -1,0 +1,40 @@
+[INFORMATION]
+[TITLE]Prueba_Transcribe
+[AUTHOR]transcribir (faster-whisper small)
+[SOURCE]Prueba_Transcribe.mp4
+[PRG]
+[FILEPATH]
+[DELAY]0
+[CD TRACK]0
+[COMMENT]Idioma: es
+[END INFORMATION]
+[SUBTITLE]
+[COLF]&HFFFFFF,[STYLE]bd,[SIZE]18,[FONT]Arial
+
+00:00:00.00,00:00:12.82
+Bueno, hoy estoy aprendiendo acá acerca de los mejores 
+temas para agentes de IA.
+
+00:00:12.82,00:00:18.82
+Estoy aprendiendo a acercar a los fundamentos de 
+IA generativa y temas avanzados para agentes.
+
+00:00:18.82,00:00:22.82
+Y también tenemos otros cursos como Cloud Code,
+
+00:00:22.82,00:00:25.82
+que consiste en cómo se puede usar esa aplicación,
+
+00:00:25.82,00:00:30.94
+cómo se puede usar reinforcement learning para aprender.
+
+00:00:30.94,00:00:38.04
+y en general un tema ético para ia generativa en 
+una presentación de la
+
+00:00:38.04,00:00:44.59
+compañía Blend donde se aprende que es un rack, 
+un sistema multiagéntico de
+
+00:00:44.59,00:00:49.95
+agentes y esto se pasa a través de un workshop
